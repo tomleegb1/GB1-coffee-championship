@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decibel Roast</title>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"><style>:root{--ground:#f6e9d8;--surface:#fffaf1;--surface-2:#fff1dd;--ink:#2a1c14;--ink-2:#6b5548;--ink-3:#a08d7c;--border:rgba(42,28,20,0.14);--accent:#d95a22;--accent-ink:#fff8ef;--grid:#e6d6bd;--shadow:0 1px 2px rgba(42,28,20,0.07),0 10px 26px -14px rgba(42,28,20,0.28);--series-0:#2a78d6;--series-1:#eb6834;--series-2:#1baf7a;--series-3:#eda100;--series-4:#e87ba4;--series-5:#008300;--series-6:#4a3aa7;--series-7:#e34948;--series-x:#a08d7c;--status-good:#0ca30c;--status-warning:#fab219;--status-serious:#ec835a;--status-critical:#d03b3b;color-scheme:light;}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ground:#17100c;--surface:#211510;--surface-2:#2a1c14;--ink:#f7ece0;--ink-2:#c9b8a8;--ink-3:#8a7768;--border:rgba(247,236,224,0.14);--accent:#f2814c;--accent-ink:#1c1108;--grid:#3a2519;--shadow:0 1px 2px rgba(0,0,0,0.35),0 14px 30px -16px rgba(0,0,0,0.65);--series-0:#3987e5;--series-1:#d95926;--series-2:#199e70;--series-3:#c98500;--series-4:#d55181;--series-5:#3fc23f;--series-6:#9085e9;--series-7:#e66767;--series-x:#8a7768;color-scheme:dark;}}:root[data-theme="dark"]{--ground:#17100c;--surface:#211510;--surface-2:#2a1c14;--ink:#f7ece0;--ink-2:#c9b8a8;--ink-3:#8a7768;--border:rgba(247,236,224,0.14);--accent:#f2814c;--accent-ink:#1c1108;--grid:#3a2519;--shadow:0 1px 2px rgba(0,0,0,0.35),0 14px 30px -16px rgba(0,0,0,0.65);--series-0:#3987e5;--series-1:#d95926;--series-2:#199e70;--series-3:#c98500;--series-4:#d55181;--series-5:#3fc23f;--series-6:#9085e9;--series-7:#e66767;--series-x:#8a7768;color-scheme:dark;}*{box-sizing:border-box;}#app-root{background:var(--ground);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;max-width:960px;margin:0 auto;padding:36px 20px 90px;display:flex;flex-direction:column;gap:30px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}#app-root h1,#app-root h2{font-family:"Bricolage Grotesque",Manrope,system-ui,sans-serif;text-wrap:balance;margin:0;}#app-root p{margin:0;}#app-root .muted{color:var(--ink-3);font-size:13px;}#app-root .fold-note{margin-top:4px;}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}.brand{display:flex;align-items:center;gap:12px;}.brand-mark{width:34px;height:34px;border-radius:10px;flex:none;background:conic-gradient(from 220deg,var(--accent),var(--series-3),var(--series-1),var(--accent));box-shadow:var(--shadow);}.brand-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:18px;letter-spacing:-0.01em;}.brand-tag{color:var(--ink-3);font-size:12.5px;margin-top:1px;}.sync-pill{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2);border:1px solid var(--border);border-radius:999px;padding:6px 12px;background:var(--surface);}.sync-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--ink-3);flex:none;}.sync-pill[data-state="live"] .dot{background:var(--status-good);}.sync-pill[data-state="readonly"] .dot{background:var(--status-warning);}.sync-pill[data-state="offline"] .dot{background:var(--status-critical);}.hero{position:relative;display:grid;grid-template-columns:1fr;gap:22px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:30px 28px;box-shadow:var(--shadow);overflow:hidden;}.confetti-layer{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden;}.confetti-piece{position:absolute;top:-14px;width:8px;height:14px;opacity:0.95;border-radius:2px;animation:confetti-fall 1.7s cubic-bezier(.15,.7,.4,1) forwards;}@keyframes confetti-fall{0%{transform:translate(0,0) rotate(0deg);opacity:1;}100%{transform:translate(var(--drift,0px),340px) rotate(var(--rot,220deg));opacity:0;}}.hero--empty{text-align:center;padding:48px 28px;gap:14px;}.hero--empty h1{font-size:clamp(26px,4vw,36px);max-width:34ch;margin:0 auto;}.hero--empty .hero-sub{max-width:52ch;margin:0 auto;color:var(--ink-2);font-size:15.5px;}@media(min-width:640px){.hero:not(.hero--empty){grid-template-columns:220px 1fr;align-items:center;}}.hero-meter{display:flex;align-items:flex-end;gap:3px;height:120px;}.meter-bar{flex:1;min-width:3px;border-radius:3px 3px 1px 1px;height:var(--h);align-self:flex-end;}.meter-bar[data-level="good"]{background:var(--status-good);}.meter-bar[data-level="warning"]{background:var(--status-warning);}.meter-bar[data-level="serious"]{background:var(--status-serious);}.meter-bar[data-level="critical"]{background:var(--status-critical);}.eyebrow{text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:700;color:var(--accent);}.hero-copy h1{font-size:clamp(28px,5vw,42px);margin-top:6px;}.hero-figure{display:flex;align-items:baseline;gap:8px;margin-top:8px;font-family:"JetBrains Mono",monospace;}.figure-num{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;}.figure-unit{font-size:14px;color:var(--ink-2);}.hero-sub{color:var(--ink-2);font-size:14.5px;margin-top:8px;}.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}@media(min-width:720px){.stat-row{grid-template-columns:repeat(4,1fr);}}.stat-tile{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;}.stat-label{font-size:12px;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.05em;font-weight:600;}.stat-value{font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.stat-value--text{font-family:"Bricolage Grotesque",Manrope,sans-serif;font-size:19px;}.stat-sub{font-size:12.5px;color:var(--ink-2);margin-top:4px;}.panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px 26px;box-shadow:var(--shadow);}.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap;}.panel-head h2{font-size:19px;}form#log-form{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 16px;align-items:end;}.field{display:flex;flex-direction:column;gap:6px;min-width:0;}.field-narrow{grid-column:span 1;}.field-wide{grid-column:span 2;}.field-submit{grid-column:span 4;}@media(max-width:640px){form#log-form{grid-template-columns:1fr 1fr;}.field-wide,.field-submit{grid-column:span 2;}}form#log-form label{font-size:12.5px;font-weight:600;color:var(--ink-2);}.optional{font-weight:400;color:var(--ink-3);}form#log-form input{font:inherit;font-family:Manrope,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--ink);width:100%;}form#log-form input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}form#log-form input[type="datetime-local"]{padding-right:6px;color-scheme:light dark;}#f-submit{background:var(--accent);color:var(--accent-ink);border:none;border-radius:10px;padding:11px 20px;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:14.5px;cursor:pointer;width:100%;}#f-submit:hover{filter:brightness(1.06);}#f-submit:disabled{opacity:0.55;cursor:not-allowed;}.form-status{font-size:13px;color:var(--ink-2);margin-top:12px;min-height:16px;}.form-status[data-tone="error"]{color:var(--status-critical);}.form-status[data-tone="ok"]{color:var(--status-good);}.rank-list{display:flex;flex-direction:column;gap:10px;}.rank-row{display:grid;grid-template-columns:22px 10px 1fr 2fr auto;align-items:center;gap:10px;}.rank-num{font-family:"JetBrains Mono",monospace;color:var(--ink-3);font-size:13px;font-variant-numeric:tabular-nums;}.swatch{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block;}.s0{background:var(--series-0);}.s1{background:var(--series-1);}.s2{background:var(--series-2);}.s3{background:var(--series-3);}.s4{background:var(--series-4);}.s5{background:var(--series-5);}.s6{background:var(--series-6);}.s7{background:var(--series-7);}.sx{background:var(--series-x);}.rank-name{font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.rank-track{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden;}.rank-fill{display:block;height:100%;border-radius:999px;}.rank-fill.s0{background:var(--series-0);}.rank-fill.s1{background:var(--series-1);}.rank-fill.s2{background:var(--series-2);}.rank-fill.s3{background:var(--series-3);}.rank-fill.s4{background:var(--series-4);}.rank-fill.s5{background:var(--series-5);}.rank-fill.s6{background:var(--series-6);}.rank-fill.s7{background:var(--series-7);}.rank-fill.sx{background:var(--series-x);}.rank-value{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;grid-column:5;}.rank-sub{grid-column:3/6;color:var(--ink-3);font-size:12px;margin-top:-2px;}.table-scroll{overflow-x:auto;}table{width:100%;border-collapse:collapse;min-width:560px;}thead th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-3);font-weight:600;padding:0 10px 8px;border-bottom:1px solid var(--border);}tbody td{padding:10px;border-bottom:1px solid var(--border);font-size:13.5px;vertical-align:middle;}tbody tr:last-child td{border-bottom:none;}.col-when{color:var(--ink-2);white-space:nowrap;font-size:12.5px;}.col-name{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap;}.col-db{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap;}.col-note{color:var(--ink-2);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--border);white-space:nowrap;}.chip::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;}.chip[data-level="good"]::before{background:var(--status-good);}.chip[data-level="warning"]::before{background:var(--status-warning);}.chip[data-level="serious"]::before{background:var(--status-serious);}.chip[data-level="critical"]::before{background:var(--status-critical);}.del-btn{background:none;border:1px solid var(--border);color:var(--ink-3);border-radius:7px;width:26px;height:26px;cursor:pointer;font-size:15px;line-height:1;}.del-btn:hover{color:var(--status-critical);border-color:var(--status-critical);}.scale-strip{padding:4px 2px;}.scale-heading{font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-3);font-weight:700;margin-bottom:12px;}.scale-track{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--border);}.scale-seg{padding:12px 14px;display:flex;flex-direction:column;gap:2px;color:#fff;}.scale-seg[data-level="good"]{background:var(--status-good);}.scale-seg[data-level="warning"]{background:var(--status-warning);color:#2a1c14;}.scale-seg[data-level="serious"]{background:var(--status-serious);color:#2a1c14;}.scale-seg[data-level="critical"]{background:var(--status-critical);}.scale-label{font-weight:700;font-size:13.5px;}.scale-range{font-family:"JetBrains Mono",monospace;font-size:11.5px;opacity:0.9;}.scale-caption{margin-top:10px;font-size:12.5px;color:var(--ink-3);line-height:1.6;}.page-footer{text-align:center;color:var(--ink-3);font-size:12.5px;padding-top:6px;}@media(prefers-reduced-motion:reduce){*{animation-duration:0.001ms!important;transition-duration:0.001ms!important;}}</style><div class="page" id="app-root"><header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true"></span><div class="brand-text"><p class="brand-name">Decibel Roast</p><p class="brand-tag">Office coffee-noise leaderboard</p></div></div><div class="sync-pill" id="sync-pill" data-state="checking"><span class="dot"></span><span class="sync-label">Checking board…</span></div></header><section class="hero"><div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div><div class="hero-meter" aria-hidden="true"><span class="meter-bar" data-level="good" style="--h:32%"></span><span class="meter-bar" data-level="warning" style="--h:44%"></span><span class="meter-bar" data-level="warning" style="--h:52%"></span><span class="meter-bar" data-level="serious" style="--h:55%"></span><span class="meter-bar" data-level="warning" style="--h:50%"></span><span class="meter-bar" data-level="good" style="--h:41%"></span><span class="meter-bar" data-level="good" style="--h:29%"></span><span class="meter-bar" data-level="good" style="--h:18%"></span><span class="meter-bar" data-level="good" style="--h:11%"></span><span class="meter-bar" data-level="good" style="--h:10%"></span><span class="meter-bar" data-level="good" style="--h:16%"></span><span class="meter-bar" data-level="good" style="--h:27%"></span><span class="meter-bar" data-level="good" style="--h:39%"></span><span class="meter-bar" data-level="warning" style="--h:49%"></span><span class="meter-bar" data-level="serious" style="--h:54%"></span><span class="meter-bar" data-level="warning" style="--h:53%"></span><span class="meter-bar" data-level="warning" style="--h:45%"></span><span class="meter-bar" data-level="good" style="--h:34%"></span><span class="meter-bar" data-level="good" style="--h:22%"></span><span class="meter-bar" data-level="good" style="--h:13%"></span><span class="meter-bar" data-level="good" style="--h:10%"></span><span class="meter-bar" data-level="good" style="--h:13%"></span><span class="meter-bar" data-level="good" style="--h:22%"></span><span class="meter-bar" data-level="good" style="--h:34%"></span><span class="meter-bar" data-level="warning" style="--h:45%"></span><span class="meter-bar" data-level="warning" style="--h:53%"></span></div><div class="hero-copy"><p class="eyebrow">Reigning champion</p><h1>Mark chisnell</h1><p class="hero-figure"><span class="figure-num">76.4</span><span class="figure-unit">dB peak</span></p><p class="hero-sub">Set the all-time record 2 days ago</p></div></section><section class="stat-row"><div class="stat-tile"><p class="stat-label">Brews logged</p><p class="stat-value">24</p><p class="stat-sub">total readings on the board</p></div><div class="stat-tile"><p class="stat-label">All-time peak</p><p class="stat-value">76.4 dB</p><p class="stat-sub">Mark chisnell, 2 days ago</p></div><div class="stat-tile"><p class="stat-label">Team average</p><p class="stat-value">70.9 dB</p><p class="stat-sub">across every reading</p></div><div class="stat-tile"><p class="stat-label">Most active</p><p class="stat-value stat-value--text">Ollie Warburton</p><p class="stat-sub">4 brews logged</p></div></section><section class="panel"><div class="panel-head"><h2>Log a reading</h2><p class="muted">Logged as you — everyone with this link sees it.</p></div><form id="log-form" novalidate><div class="field"><label for="f-name">Name</label><input id="f-name" name="name" list="people-list" autocomplete="off" required maxlength="40" placeholder="Who’s brewing?"></input><datalist id="people-list"><option value="Nick Robins"></option><option value="Ollie Warburton"></option><option value="peter jones"></option><option value="Tom Lee"></option><option value="Tim Carter"></option><option value="louise higgs"></option><option value="Ami Reed"></option><option value="Madelaine Smith"></option><option value="Mark chisnell"></option><option value="william bakewell"></option><option value="cameron gregory"></option><option value="Laura Davis"></option><option value="Robby Boyd"></option><option value="Tom Ballantine"></option><option value="James Williams"></option><option value="Poppy Daniel"></option></datalist></div><div class="field field-narrow"><label for="f-db">Decibels</label><input id="f-db" name="db" type="number" inputmode="decimal" min="0" max="140" step="0.1" required placeholder="82"></input></div><div class="field field-narrow"><label for="f-ts">When</label><input id="f-ts" name="ts" type="datetime-local" value="2026-09-03T09:25"></input></div><div class="field field-wide"><label for="f-note">Note <span class="optional">optional</span></label><input id="f-note" name="note" type="text" maxlength="80" placeholder="e.g. double shot, milk wand at full blast"></input></div><div class="field field-submit"><button type="submit" id="f-submit">Add to the board</button></div></form><p class="form-status" id="form-status" role="status" aria-live="polite"></p></section><section class="panel"><div class="panel-head"><h2>Leaderboard</h2><p class="muted">Ranked by peak decibel reading</p></div><div class="rank-list"><div class="rank-row"><span class="rank-num">1</span><span class="swatch sx"></span><span class="rank-name">Mark chisnell</span><span class="rank-track"><span class="rank-fill sx" style="width:100%"></span></span><span class="rank-value">76.4 dB</span><span class="rank-sub">avg 76.4 · 1 brew</span></div><div class="rank-row"><span class="rank-num">2</span><span class="swatch sx"></span><span class="rank-name">Laura Davis</span><span class="rank-track"><span class="rank-fill sx" style="width:99%"></span></span><span class="rank-value">75.3 dB</span><span class="rank-sub">avg 75.3 · 1 brew</span></div><div class="rank-row"><span class="rank-num">3</span><span class="swatch s1"></span><span class="rank-name">Ollie Warburton</span><span class="rank-track"><span class="rank-fill s1" style="width:98%"></span></span><span class="rank-value">74.7 dB</span><span class="rank-sub">avg 71.3 · 4 brews</span></div><div class="rank-row"><span class="rank-num">4</span><span class="swatch s7"></span><span class="rank-name">Madelaine Smith</span><span class="rank-track"><span class="rank-fill s7" style="width:97%"></span></span><span class="rank-value">73.9 dB</span><span class="rank-sub">avg 73.9 · 1 brew</span></div><div class="rank-row"><span class="rank-num">5</span><span class="swatch s4"></span><span class="rank-name">Tim Carter</span><span class="rank-track"><span class="rank-fill s4" style="width:96%"></span></span><span class="rank-value">73.2 dB</span><span class="rank-sub">avg 69.2 · 2 brews</span></div><div class="rank-row"><span class="rank-num">6</span><span class="swatch sx"></span><span class="rank-name">Robby Boyd</span><span class="rank-track"><span class="rank-fill sx" style="width:95%"></span></span><span class="rank-value">72.6 dB</span><span class="rank-sub">avg 69.9 · 2 brews</span></div><div class="rank-row"><span class="rank-num">7</span><span class="swatch s6"></span><span class="rank-name">Ami Reed</span><span class="rank-track"><span class="rank-fill s6" style="width:95%"></span></span><span class="rank-value">72.5 dB</span><span class="rank-sub">avg 72.5 · 1 brew</span></div><div class="rank-row"><span class="rank-num">8</span><span class="swatch sx"></span><span class="rank-name">Poppy Daniel</span><span class="rank-track"><span class="rank-fill sx" style="width:95%"></span></span><span class="rank-value">72.4 dB</span><span class="rank-sub">avg 72.4 · 1 brew</span></div></div><p class="muted fold-note">+8 more logged — folded out of the ranked view</p></section><section class="panel"><div class="panel-head"><h2>Quietest brews</h2><p class="muted">Ranked by lowest peak decibel reading — the gentle brewers</p></div><div class="rank-list"><div class="rank-row"><span class="rank-num">1</span><span class="swatch sx"></span><span class="rank-name">william bakewell</span><span class="rank-track"><span class="rank-fill sx" style="width:100%"></span></span><span class="rank-value">68.3 dB</span><span class="rank-sub">avg 68.3 · 1 brew</span></div><div class="rank-row"><span class="rank-num">2</span><span class="swatch s0"></span><span class="rank-name">Nick Robins</span><span class="rank-track"><span class="rank-fill s0" style="width:68%"></span></span><span class="rank-value">69.5 dB</span><span class="rank-sub">avg 69.5 · 1 brew</span></div><div class="rank-row"><span class="rank-num">3</span><span class="swatch s2"></span><span class="rank-name">peter jones</span><span class="rank-track"><span class="rank-fill s2" style="width:50%"></span></span><span class="rank-value">70.2 dB</span><span class="rank-sub">avg 68.1 · 3 brews</span></div><div class="rank-row"><span class="rank-num">4</span><span class="swatch s5"></span><span class="rank-name">louise higgs</span><span class="rank-track"><span class="rank-fill s5" style="width:39%"></span></span><span class="rank-value">70.6 dB</span><span class="rank-sub">avg 70.6 · 1 brew</span></div><div class="rank-row"><span class="rank-num">5</span><span class="swatch sx"></span><span class="rank-name">Tom Ballantine</span><span class="rank-track"><span class="rank-fill sx" style="width:21%"></span></span><span class="rank-value">71.3 dB</span><span class="rank-sub">avg 71.3 · 1 brew</span></div><div class="rank-row"><span class="rank-num">6</span><span class="swatch sx"></span><span class="rank-name">James Williams</span><span class="rank-track"><span class="rank-fill sx" style="width:16%"></span></span><span class="rank-value">71.5 dB</span><span class="rank-sub">avg 71.5 · 1 brew</span></div><div class="rank-row"><span class="rank-num">7</span><span class="swatch s3"></span><span class="rank-name">Tom Lee</span><span class="rank-track"><span class="rank-fill s3" style="width:6%"></span></span><span class="rank-value">72 dB</span><span class="rank-sub">avg 70.3 · 2 brews</span></div><div class="rank-row"><span class="rank-num">8</span><span class="swatch sx"></span><span class="rank-name">cameron gregory</span><span class="rank-track"><span class="rank-fill sx" style="width:6%"></span></span><span class="rank-value">72.1 dB</span><span class="rank-sub">avg 72.1 · 1 brew</span></div></div><p class="muted fold-note">+8 more logged — folded out of the ranked view</p></section><section class="panel"><div class="panel-head"><h2>Full log</h2><p class="muted">24 readings</p></div><div class="table-scroll"><table><thead><tr><th>When</th><th>Name</th><th>Reading</th><th>Level</th><th>Note</th><th></th></tr></thead><tbody><tr data-id="emtlatzuhy6n2bt"><td class="col-when">Thu, Sep 3, 9:03 AM</td><td class="col-name"><span class="swatch s4"></span>Tim Carter</td><td class="col-db">65.1 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtlatzuhy6n2bt" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtlaojaltswflc"><td class="col-when">Thu, Sep 3, 9:00 AM</td><td class="col-name"><span class="swatch s3"></span>Tom Lee</td><td class="col-db">68.6 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtlaojaltswflc" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtlasenjg5k7u1"><td class="col-when">Thu, Sep 3, 9:00 AM</td><td class="col-name"><span class="swatch sx"></span>Robby Boyd</td><td class="col-db">67.2 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtlasenjg5k7u1" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtk2g70simxbx7"><td class="col-when">Wed, Sep 2, 12:19 PM</td><td class="col-name"><span class="swatch s2"></span>peter jones</td><td class="col-db">70.2 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtk2g70simxbx7" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtk2cwy1z4eedl"><td class="col-when">Wed, Sep 2, 10:00 AM</td><td class="col-name"><span class="swatch sx"></span>Poppy Daniel</td><td class="col-db">72.4 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtk2cwy1z4eedl" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtipn16nk149v8"><td class="col-when">Tue, Sep 1, 1:35 PM</td><td class="col-name"><span class="swatch sx"></span>Tom Ballantine</td><td class="col-db">71.3 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtipn16nk149v8" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtipqa7ijc7z29"><td class="col-when">Tue, Sep 1, 1:35 PM</td><td class="col-name"><span class="swatch sx"></span>James Williams</td><td class="col-db">71.5 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtipqa7ijc7z29" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtimm3sa3m7t5s"><td class="col-when">Tue, Sep 1, 12:00 PM</td><td class="col-name"><span class="swatch sx"></span>Robby Boyd</td><td class="col-db">72.6 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtimm3sa3m7t5s" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtihn0ug8wuxso"><td class="col-when">Tue, Sep 1, 9:51 AM</td><td class="col-name"><span class="swatch sx"></span>Laura Davis</td><td class="col-db">75.3 dB</td><td class="col-level"><span class="chip" data-level="serious">Loud</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtihn0ug8wuxso" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtigvt3nov8qd5"><td class="col-when">Tue, Sep 1, 9:30 AM</td><td class="col-name"><span class="swatch sx"></span>cameron gregory</td><td class="col-db">72.1 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtigvt3nov8qd5" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtifnfwekwjews"><td class="col-when">Tue, Sep 1, 8:52 AM</td><td class="col-name"><span class="swatch s1"></span>Ollie Warburton</td><td class="col-db">74.7 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note">oat milk</td><td class="col-del"><button type="button" class="del-btn" data-id="emtifnfwekwjews" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtifigs901vnuo"><td class="col-when">Tue, Sep 1, 8:50 AM</td><td class="col-name"><span class="swatch sx"></span>william bakewell</td><td class="col-db">68.3 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtifigs901vnuo" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtifg6y5rv2jm8"><td class="col-when">Tue, Sep 1, 8:30 AM</td><td class="col-name"><span class="swatch sx"></span>Mark chisnell</td><td class="col-db">76.4 dB</td><td class="col-level"><span class="chip" data-level="serious">Loud</span></td><td class="col-note">oat milk</td><td class="col-del"><button type="button" class="del-btn" data-id="emtifg6y5rv2jm8" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtiepx1l68g064"><td class="col-when">Tue, Sep 1, 8:29 AM</td><td class="col-name"><span class="swatch s7"></span>Madelaine Smith</td><td class="col-db">73.9 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note">oat milk</td><td class="col-del"><button type="button" class="del-btn" data-id="emtiepx1l68g064" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtidx61ah2jho8"><td class="col-when">Tue, Sep 1, 8:00 AM</td><td class="col-name"><span class="swatch s1"></span>Ollie Warburton</td><td class="col-db">70.4 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtidx61ah2jho8" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtcrxujn62mnqz"><td class="col-when">Fri, Aug 28, 10:00 AM</td><td class="col-name"><span class="swatch s6"></span>Ami Reed</td><td class="col-db">72.5 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtcrxujn62mnqz" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtcs9a9sj0fhwi"><td class="col-when">Fri, Aug 28, 10:00 AM</td><td class="col-name"><span class="swatch s2"></span>peter jones</td><td class="col-db">66.7 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtcs9a9sj0fhwi" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtcr3uagl4cawj"><td class="col-when">Fri, Aug 28, 9:30 AM</td><td class="col-name"><span class="swatch s1"></span>Ollie Warburton</td><td class="col-db">68.6 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtcr3uagl4cawj" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtcrd38hz5yeo3"><td class="col-when">Fri, Aug 28, 9:30 AM</td><td class="col-name"><span class="swatch s5"></span>louise higgs</td><td class="col-db">70.6 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtcrd38hz5yeo3" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtcpz8vp5w6lbb"><td class="col-when">Fri, Aug 28, 9:00 AM</td><td class="col-name"><span class="swatch s4"></span>Tim Carter</td><td class="col-db">73.2 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtcpz8vp5w6lbb" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtbkv9w0i9ro4x"><td class="col-when">Thu, Aug 27, 1:44 PM</td><td class="col-name"><span class="swatch s3"></span>Tom Lee</td><td class="col-db">72 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtbkv9w0i9ro4x" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtbkqdwkrw8x4a"><td class="col-when">Thu, Aug 27, 1:43 PM</td><td class="col-name"><span class="swatch s2"></span>peter jones</td><td class="col-db">67.3 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtbkqdwkrw8x4a" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtbk844mwbblpm"><td class="col-when">Thu, Aug 27, 12:56 PM</td><td class="col-name"><span class="swatch s1"></span>Ollie Warburton</td><td class="col-db">71.4 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtbk844mwbblpm" aria-label="Delete this reading">×</button></td></tr><tr data-id="emtbj108evmmiwq"><td class="col-when">Thu, Aug 27, 12:53 PM</td><td class="col-name"><span class="swatch s0"></span>Nick Robins</td><td class="col-db">69.5 dB</td><td class="col-level"><span class="chip" data-level="warning">Moderate</span></td><td class="col-note"></td><td class="col-del"><button type="button" class="del-btn" data-id="emtbj108evmmiwq" aria-label="Delete this reading">×</button></td></tr></tbody></table></div></section><section class="scale-strip"><h2 class="scale-heading">Where these readings land</h2><div class="scale-track"><div class="scale-seg" data-level="good" style="flex:1"><span class="scale-label">Quiet</span><span class="scale-range">under 60 dB</span></div><div class="scale-seg" data-level="warning" style="flex:1"><span class="scale-label">Moderate</span><span class="scale-range">60–74 dB</span></div><div class="scale-seg" data-level="serious" style="flex:1"><span class="scale-label">Loud</span><span class="scale-range">75–89 dB</span></div><div class="scale-seg" data-level="critical" style="flex:1"><span class="scale-label">Deafening</span><span class="scale-range">90 dB and up</span></div></div><p class="scale-caption"><strong>Quiet</strong> — library hush, a keyboard click · <strong>Moderate</strong> — normal conversation, a vacuum across the room · <strong>Loud</strong> — a blender, a grinder mid-burr · <strong>Deafening</strong> — a milk wand at full steam, a jet on approach.</p></section><footer class="page-footer"><p>Shared board — anyone with this link can log a reading or delete their own entry.</p></footer></div><script id="app-state" type="application/json">{"entries":[{"id":"emtbj108evmmiwq","name":"Nick Robins","db":69.5,"note":"","ts":"2026-08-27T12:53:00.000Z"},{"id":"emtbk844mwbblpm","name":"Ollie Warburton","db":71.4,"note":"","ts":"2026-08-27T12:56:00.000Z"},{"id":"emtbkqdwkrw8x4a","name":"peter jones","db":67.3,"note":"","ts":"2026-08-27T13:43:00.000Z"},{"id":"emtbkv9w0i9ro4x","name":"Tom Lee","db":72,"note":"","ts":"2026-08-27T13:44:00.000Z"},{"id":"emtcpz8vp5w6lbb","name":"Tim Carter","db":73.2,"note":"","ts":"2026-08-28T09:00:00.000Z"},{"id":"emtcr3uagl4cawj","name":"Ollie Warburton","db":68.6,"note":"","ts":"2026-08-28T09:30:00.000Z"},{"id":"emtcrd38hz5yeo3","name":"louise higgs","db":70.6,"note":"","ts":"2026-08-28T09:30:00.000Z"},{"id":"emtcrxujn62mnqz","name":"Ami Reed","db":72.5,"note":"","ts":"2026-08-28T10:00:00.000Z"},{"id":"emtcs9a9sj0fhwi","name":"peter jones","db":66.7,"note":"","ts":"2026-08-28T10:00:00.000Z"},{"id":"emtidx61ah2jho8","name":"Ollie Warburton","db":70.4,"note":"","ts":"2026-09-01T08:00:00.000Z"},{"id":"emtiepx1l68g064","name":"Madelaine Smith","db":73.9,"note":"oat milk","ts":"2026-09-01T08:29:00.000Z"},{"id":"emtifg6y5rv2jm8","name":"Mark chisnell","db":76.4,"note":"oat milk","ts":"2026-09-01T08:30:00.000Z"},{"id":"emtifigs901vnuo","name":"william bakewell","db":68.3,"note":"","ts":"2026-09-01T08:50:00.000Z"},{"id":"emtifnfwekwjews","name":"Ollie Warburton","db":74.7,"note":"oat milk","ts":"2026-09-01T08:52:00.000Z"},{"id":"emtigvt3nov8qd5","name":"cameron gregory","db":72.1,"note":"","ts":"2026-09-01T09:30:00.000Z"},{"id":"emtihn0ug8wuxso","name":"Laura Davis","db":75.3,"note":"","ts":"2026-09-01T09:51:00.000Z"},{"id":"emtimm3sa3m7t5s","name":"Robby Boyd","db":72.6,"note":"","ts":"2026-09-01T12:00:00.000Z"},{"id":"emtipn16nk149v8","name":"Tom Ballantine","db":71.3,"note":"","ts":"2026-09-01T13:35:00.000Z"},{"id":"emtipqa7ijc7z29","name":"James Williams","db":71.5,"note":"","ts":"2026-09-01T13:35:00.000Z"},{"id":"emtk2cwy1z4eedl","name":"Poppy Daniel","db":72.4,"note":"","ts":"2026-09-02T10:00:00.000Z"},{"id":"emtk2g70simxbx7","name":"peter jones","db":70.2,"note":"","ts":"2026-09-02T12:19:00.000Z"},{"id":"emtlaojaltswflc","name":"Tom Lee","db":68.6,"note":"","ts":"2026-09-03T09:00:00.000Z"},{"id":"emtlasenjg5k7u1","name":"Robby Boyd","db":67.2,"note":"","ts":"2026-09-03T09:00:00.000Z"},{"id":"emtlatzuhy6n2bt","name":"Tim Carter","db":65.1,"note":"","ts":"2026-09-03T09:03:00.000Z"}]}</script><script>(function App() {
+  'use strict';
+
+  /* ---------------------------------------------------------------------
+   * Constants
+   * ------------------------------------------------------------------- */
+
+  var SERIES_CLASSES = ['s0', 's1', 's2', 's3', 's4', 's5', 's6', 's7'];
+  var MAX_SERIES = SERIES_CLASSES.length;
+  var DB_DOMAIN_MAX = 140;
+
+  var LEVELS = [
+    { key: 'good', label: 'Quiet', max: 60 },
+    { key: 'warning', label: 'Moderate', max: 75 },
+    { key: 'serious', label: 'Loud', max: 90 },
+    { key: 'critical', label: 'Deafening', max: Infinity }
+  ];
+
+  var SCALE_REFERENCE = [
+    { level: 'good', label: 'Quiet', range: 'under 60 dB', note: 'library hush, a keyboard click' },
+    { level: 'warning', label: 'Moderate', range: '60–74 dB', note: 'normal conversation, a vacuum across the room' },
+    { level: 'serious', label: 'Loud', range: '75–89 dB', note: 'a blender, a grinder mid-burr' },
+    { level: 'critical', label: 'Deafening', range: '90 dB and up', note: 'a milk wand at full steam, a jet on approach' }
+  ];
+
+  /* ---------------------------------------------------------------------
+   * Helpers
+   * ------------------------------------------------------------------- */
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function levelFor(db) {
+    for (var i = 0; i < LEVELS.length; i++) {
+      if (db < LEVELS[i].max) return LEVELS[i];
+    }
+    return LEVELS[LEVELS.length - 1];
+  }
+
+  function uid() {
+    return 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function fmtDb(db) {
+    return (Math.round(db * 10) / 10).toString();
+  }
+
+  function fmtDateTime(iso) {
+    try {
+      var d = new Date(iso);
+      return d.toLocaleString(undefined, {
+        weekday: 'short', month: 'short', day: 'numeric',
+        hour: 'numeric', minute: '2-digit'
+      });
+    } catch (e) { return iso; }
+  }
+
+  function fmtRelative(iso) {
+    try {
+      var then = new Date(iso).getTime();
+      var now = Date.now();
+      var diff = Math.max(0, now - then);
+      var mins = Math.round(diff / 60000);
+      if (mins < 1) return 'just now';
+      if (mins < 60) return mins + (mins === 1 ? ' minute ago' : ' minutes ago');
+      var hrs = Math.round(mins / 60);
+      if (hrs < 24) return hrs + (hrs === 1 ? ' hour ago' : ' hours ago');
+      var days = Math.round(hrs / 24);
+      if (days < 7) return days + (days === 1 ? ' day ago' : ' days ago');
+      return fmtDateTime(iso);
+    } catch (e) { return ''; }
+  }
+
+  function localInputValue(date) {
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()) +
+      'T' + pad(date.getHours()) + ':' + pad(date.getMinutes());
+  }
+
+  /* ---------------------------------------------------------------------
+   * Derived data
+   * ------------------------------------------------------------------- */
+
+  // First-appearance order determines each person's series color. Capped
+  // at MAX_SERIES per the categorical-palette rule — anyone past that
+  // shares a neutral "Other" treatment rather than a reused hue.
+  function personOrder(entries) {
+    var order = [];
+    var seen = {};
+    for (var i = 0; i < entries.length; i++) {
+      var n = entries[i].name;
+      if (!seen[n]) { seen[n] = true; order.push(n); }
+    }
+    return order;
+  }
+
+  function seriesClassFor(name, order) {
+    var idx = order.indexOf(name);
+    if (idx < 0 || idx >= MAX_SERIES) return 'sx';
+    return SERIES_CLASSES[idx];
+  }
+
+  function computeStats(state) {
+    var entries = state.entries;
+    var order = personOrder(entries);
+    var byPerson = {};
+    order.forEach(function (n) { byPerson[n] = { name: n, entries: [], peak: -Infinity, sum: 0 }; });
+
+    var allTimePeak = null;
+    var sum = 0;
+
+    entries.forEach(function (e) {
+      var p = byPerson[e.name];
+      p.entries.push(e);
+      p.sum += e.db;
+      if (e.db > p.peak) p.peak = e.db;
+      if (!allTimePeak || e.db > allTimePeak.db) allTimePeak = e;
+      sum += e.db;
+    });
+
+    var people = order.map(function (n) {
+      var p = byPerson[n];
+      return {
+        name: n,
+        entries: p.entries,
+        peak: p.peak,
+        avg: p.sum / p.entries.length,
+        count: p.entries.length,
+        colorClass: seriesClassFor(n, order)
+      };
+    }).sort(function (a, b) { return b.peak - a.peak; });
+
+    var mostActive = people.length ? people.slice().sort(function (a, b) { return b.count - a.count; })[0] : null;
+
+    return {
+      order: order,
+      people: people,
+      total: entries.length,
+      allTimePeak: allTimePeak,
+      teamAvg: entries.length ? sum / entries.length : 0,
+      mostActive: mostActive,
+      champion: people.length ? people[0] : null
+    };
+  }
+
+  /* ---------------------------------------------------------------------
+   * Small SVG pieces
+   * ------------------------------------------------------------------- */
+
+  // Decorative equalizer built from the champion's peak dB — not data, a
+  // mood-setting waveform, so it never appears without the real number
+  // beside it.
+  function heroMeter(peakDb) {
+    var bars = 26;
+    var scale = Math.max(0.15, Math.min(1, peakDb / DB_DOMAIN_MAX));
+    var out = '';
+    for (var i = 0; i < bars; i++) {
+      var wave = (Math.sin(i * 0.55) + 1) / 2; // 0..1
+      var h = Math.round((0.18 + wave * 0.82) * scale * 100);
+      h = Math.max(6, Math.min(100, h));
+      var lvl = levelFor((h / 100) * DB_DOMAIN_MAX).key;
+      out += '<span class="meter-bar" data-level="' + lvl + '" style="--h:' + h + '%"></span>';
+    }
+    return out;
+  }
+
+  /* ---------------------------------------------------------------------
+   * Section renderers
+   * ------------------------------------------------------------------- */
+
+  function renderHero(stats) {
+    if (!stats.total) {
+      return '' +
+        '<section class="hero hero--empty">' +
+        '<p class="eyebrow">Nobody’s been crowned yet</p>' +
+        '<h1>Who makes the loudest coffee in the office?</h1>' +
+        '<p class="hero-sub">Point a decibel-meter app at the machine, brew as usual, and log the peak reading below. First entry takes the crown.</p>' +
+        '</section>';
+    }
+    var c = stats.champion;
+    var last = stats.allTimePeak;
+    return '' +
+      '<section class="hero">' +
+      '<div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>' +
+      '<div class="hero-meter" aria-hidden="true">' + heroMeter(c.peak) + '</div>' +
+      '<div class="hero-copy">' +
+      '<p class="eyebrow">Reigning champion</p>' +
+      '<h1>' + escapeHtml(c.name) + '</h1>' +
+      '<p class="hero-figure"><span class="figure-num">' + fmtDb(c.peak) + '</span><span class="figure-unit">dB peak</span></p>' +
+      '<p class="hero-sub">' + (last && last.name === c.name ? 'Set the all-time record ' + fmtRelative(last.ts) : 'Best of ' + c.count + (c.count === 1 ? ' reading' : ' readings')) + '</p>' +
+      '</div>' +
+      '</section>';
+  }
+
+  function renderStats(stats) {
+    if (!stats.total) return '';
+    var tiles = [
+      { label: 'Brews logged', value: stats.total, sub: 'total readings on the board' },
+      { label: 'All-time peak', value: fmtDb(stats.allTimePeak.db) + ' dB', sub: escapeHtml(stats.allTimePeak.name) + ', ' + fmtRelative(stats.allTimePeak.ts) },
+      { label: 'Team average', value: fmtDb(stats.teamAvg) + ' dB', sub: 'across every reading' },
+      { label: 'Most active', value: escapeHtml(stats.mostActive.name), sub: stats.mostActive.count + (stats.mostActive.count === 1 ? ' brew logged' : ' brews logged'), text: true }
+    ];
+    return '<section class="stat-row">' + tiles.map(function (t) {
+      return '<div class="stat-tile"><p class="stat-label">' + t.label + '</p><p class="stat-value' + (t.text ? ' stat-value--text' : '') + '">' + t.value + '</p><p class="stat-sub">' + t.sub + '</p></div>';
+    }).join('') + '</section>';
+  }
+
+  function renderForm(state) {
+    var order = personOrder(state.entries);
+    var options = order.map(function (n) { return '<option value="' + escapeHtml(n) + '"></option>'; }).join('');
+    var now = localInputValue(new Date());
+    return '' +
+      '<section class="panel">' +
+      '<div class="panel-head"><h2>Log a reading</h2><p class="muted">Logged as you — everyone with this link sees it.</p></div>' +
+      '<form id="log-form" novalidate>' +
+      '<div class="field"><label for="f-name">Name</label><input id="f-name" name="name" list="people-list" autocomplete="off" required maxlength="40" placeholder="Who’s brewing?"></input><datalist id="people-list">' + options + '</datalist></div>' +
+      '<div class="field field-narrow"><label for="f-db">Decibels</label><input id="f-db" name="db" type="number" inputmode="decimal" min="0" max="140" step="0.1" required placeholder="82"></input></div>' +
+      '<div class="field field-narrow"><label for="f-ts">When</label><input id="f-ts" name="ts" type="datetime-local" value="' + now + '"></input></div>' +
+      '<div class="field field-wide"><label for="f-note">Note <span class="optional">optional</span></label><input id="f-note" name="note" type="text" maxlength="80" placeholder="e.g. double shot, milk wand at full blast"></input></div>' +
+      '<div class="field field-submit"><button type="submit" id="f-submit">Add to the board</button></div>' +
+      '</form>' +
+      '<p class="form-status" id="form-status" role="status" aria-live="polite"></p>' +
+      '</section>';
+  }
+
+  // Shared row markup for both leaderboards. `scaleMax` sets what a full-width
+  // bar represents; `invert` flips the fill so a *lower* reading draws the
+  // longer bar — used by the quietest board, where the story is "how little
+  // noise", not "how much".
+  // `pctFor(p)` gives each row's bar-fill percentage — kept as a callback
+  // so the two boards can define "full bar" differently (loudest overall
+  // vs. quietest within the shown set) without duplicating the row markup.
+  function rankRows(people, pctFor) {
+    return people.map(function (p, i) {
+      var pct = Math.max(6, Math.round(pctFor(p)));
+      return '' +
+        '<div class="rank-row">' +
+        '<span class="rank-num">' + (i + 1) + '</span>' +
+        '<span class="swatch ' + p.colorClass + '"></span>' +
+        '<span class="rank-name">' + escapeHtml(p.name) + '</span>' +
+        '<span class="rank-track"><span class="rank-fill ' + p.colorClass + '" style="width:' + pct + '%"></span></span>' +
+        '<span class="rank-value">' + fmtDb(p.peak) + ' dB</span>' +
+        '<span class="rank-sub">avg ' + fmtDb(p.avg) + ' · ' + p.count + (p.count === 1 ? ' brew' : ' brews') + '</span>' +
+        '</div>';
+    }).join('');
+  }
+
+  function renderLeaderboard(stats) {
+    if (!stats.total) return '';
+    var maxPeak = stats.people[0].peak; // stats.people is sorted loudest-first
+    var shown = stats.people.slice(0, MAX_SERIES);
+    var folded = stats.people.length - shown.length;
+    return '' +
+      '<section class="panel">' +
+      '<div class="panel-head"><h2>Leaderboard</h2><p class="muted">Ranked by peak decibel reading</p></div>' +
+      '<div class="rank-list">' + rankRows(shown, function (p) { return (p.peak / Math.max(maxPeak, 1)) * 100; }) + '</div>' +
+      (folded > 0 ? '<p class="muted fold-note">+' + folded + ' more logged — folded out of the ranked view</p>' : '') +
+      '</section>';
+  }
+
+  function renderQuietLeaderboard(stats) {
+    if (stats.people.length < 2) return '';
+    var quietest = stats.people.slice().sort(function (a, b) { return a.peak - b.peak; });
+    var shown = quietest.slice(0, MAX_SERIES);
+    var folded = quietest.length - shown.length;
+    // Scaled against the shown group's own range (not the full 0–140 domain)
+    // so the bars actually spread out — everyone's coffee tends to cluster
+    // within a narrow band, so a fixed domain would flatten every bar to
+    // roughly the same length.
+    var localMin = shown[0].peak;
+    var localMax = shown[shown.length - 1].peak;
+    var span = localMax - localMin;
+    return '' +
+      '<section class="panel">' +
+      '<div class="panel-head"><h2>Quietest brews</h2><p class="muted">Ranked by lowest peak decibel reading — the gentle brewers</p></div>' +
+      '<div class="rank-list">' + rankRows(shown, function (p) {
+        return span > 0 ? (1 - (p.peak - localMin) / span) * 100 : 100;
+      }) + '</div>' +
+      (folded > 0 ? '<p class="muted fold-note">+' + folded + ' more logged — folded out of the ranked view</p>' : '') +
+      '</section>';
+  }
+
+  function renderLog(state, stats) {
+    if (!stats.total) return '';
+    var sorted = state.entries.slice().sort(function (a, b) { return new Date(b.ts) - new Date(a.ts); });
+    var order = stats.order;
+    var rows = sorted.map(function (e) {
+      var lvl = levelFor(e.db);
+      var cls = seriesClassFor(e.name, order);
+      return '' +
+        '<tr data-id="' + escapeHtml(e.id) + '">' +
+        '<td class="col-when">' + fmtDateTime(e.ts) + '</td>' +
+        '<td class="col-name"><span class="swatch ' + cls + '"></span>' + escapeHtml(e.name) + '</td>' +
+        '<td class="col-db">' + fmtDb(e.db) + ' dB</td>' +
+        '<td class="col-level"><span class="chip" data-level="' + lvl.key + '">' + lvl.label + '</span></td>' +
+        '<td class="col-note">' + escapeHtml(e.note || '') + '</td>' +
+        '<td class="col-del"><button type="button" class="del-btn" data-id="' + escapeHtml(e.id) + '" aria-label="Delete this reading">×</button></td>' +
+        '</tr>';
+    }).join('');
+    return '' +
+      '<section class="panel">' +
+      '<div class="panel-head"><h2>Full log</h2><p class="muted">' + stats.total + (stats.total === 1 ? ' reading' : ' readings') + '</p></div>' +
+      '<div class="table-scroll"><table><thead><tr><th>When</th><th>Name</th><th>Reading</th><th>Level</th><th>Note</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '</section>';
+  }
+
+  function renderScale() {
+    var total = SCALE_REFERENCE.length;
+    return '' +
+      '<section class="scale-strip">' +
+      '<h2 class="scale-heading">Where these readings land</h2>' +
+      '<div class="scale-track">' + SCALE_REFERENCE.map(function (s) {
+        return '<div class="scale-seg" data-level="' + s.level + '" style="flex:1"><span class="scale-label">' + s.label + '</span><span class="scale-range">' + s.range + '</span></div>';
+      }).join('') + '</div>' +
+      '<p class="scale-caption">' + SCALE_REFERENCE.map(function (s) { return '<strong>' + s.label + '</strong> — ' + s.note; }).join(' · ') + '.</p>' +
+      '</section>';
+  }
+
+  /* ---------------------------------------------------------------------
+   * Page content (fragment — no doctype/html/head/body of its own; this
+   * is exactly what gets published as the artifact's HTML, and exactly
+   * what gets wrapped in a full document for the runtime publish() call)
+   * ------------------------------------------------------------------- */
+
+  function pageContent(state) {
+    var stats = computeStats(state);
+    return '' +
+      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">' +
+      '<style>' + STYLE_CSS + '</style>' +
+      '<div class="page" id="app-root">' +
+      '<header class="topbar">' +
+      '<div class="brand"><span class="brand-mark" aria-hidden="true"></span><div class="brand-text"><p class="brand-name">Decibel Roast</p><p class="brand-tag">Office coffee-noise leaderboard</p></div></div>' +
+      '<div class="sync-pill" id="sync-pill" data-state="checking"><span class="dot"></span><span class="sync-label">Checking board…</span></div>' +
+      '</header>' +
+      renderHero(stats) +
+      renderStats(stats) +
+      renderForm(state) +
+      renderLeaderboard(stats) +
+      renderQuietLeaderboard(stats) +
+      renderLog(state, stats) +
+      renderScale() +
+      '<footer class="page-footer"><p>Shared board — anyone with this link can log a reading or delete their own entry.</p></footer>' +
+      '</div>' +
+      '<script id="app-state" type="application/json">' + JSON.stringify(state).replace(/</g, '\\u003c') + '<\/script>' +
+      '<script>(' + App.toString() + ')();<\/script>';
+  }
+
+  function fullDocument(state) {
+    return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+      '<title>Decibel Roast</title>\n</head>\n<body>\n' + pageContent(state) + '\n</body>\n</html>';
+  }
+
+  /* ---------------------------------------------------------------------
+   * Stylesheet
+   * ------------------------------------------------------------------- */
+
+  var STYLE_CSS = '' +
+    ':root{' +
+    '--ground:#f6e9d8;--surface:#fffaf1;--surface-2:#fff1dd;--ink:#2a1c14;--ink-2:#6b5548;--ink-3:#a08d7c;' +
+    '--border:rgba(42,28,20,0.14);--accent:#d95a22;--accent-ink:#fff8ef;--grid:#e6d6bd;' +
+    '--shadow:0 1px 2px rgba(42,28,20,0.07),0 10px 26px -14px rgba(42,28,20,0.28);' +
+    '--series-0:#2a78d6;--series-1:#eb6834;--series-2:#1baf7a;--series-3:#eda100;--series-4:#e87ba4;--series-5:#008300;--series-6:#4a3aa7;--series-7:#e34948;--series-x:#a08d7c;' +
+    '--status-good:#0ca30c;--status-warning:#fab219;--status-serious:#ec835a;--status-critical:#d03b3b;' +
+    'color-scheme:light;}' +
+    '@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){' +
+    '--ground:#17100c;--surface:#211510;--surface-2:#2a1c14;--ink:#f7ece0;--ink-2:#c9b8a8;--ink-3:#8a7768;' +
+    '--border:rgba(247,236,224,0.14);--accent:#f2814c;--accent-ink:#1c1108;--grid:#3a2519;' +
+    '--shadow:0 1px 2px rgba(0,0,0,0.35),0 14px 30px -16px rgba(0,0,0,0.65);' +
+    '--series-0:#3987e5;--series-1:#d95926;--series-2:#199e70;--series-3:#c98500;--series-4:#d55181;--series-5:#3fc23f;--series-6:#9085e9;--series-7:#e66767;--series-x:#8a7768;' +
+    'color-scheme:dark;}}' +
+    ':root[data-theme="dark"]{' +
+    '--ground:#17100c;--surface:#211510;--surface-2:#2a1c14;--ink:#f7ece0;--ink-2:#c9b8a8;--ink-3:#8a7768;' +
+    '--border:rgba(247,236,224,0.14);--accent:#f2814c;--accent-ink:#1c1108;--grid:#3a2519;' +
+    '--shadow:0 1px 2px rgba(0,0,0,0.35),0 14px 30px -16px rgba(0,0,0,0.65);' +
+    '--series-0:#3987e5;--series-1:#d95926;--series-2:#199e70;--series-3:#c98500;--series-4:#d55181;--series-5:#3fc23f;--series-6:#9085e9;--series-7:#e66767;--series-x:#8a7768;' +
+    'color-scheme:dark;}' +
+    '*{box-sizing:border-box;}' +
+    '#app-root{background:var(--ground);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;' +
+    'max-width:960px;margin:0 auto;padding:36px 20px 90px;display:flex;flex-direction:column;gap:30px;' +
+    '-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}' +
+    '#app-root h1,#app-root h2{font-family:"Bricolage Grotesque",Manrope,system-ui,sans-serif;text-wrap:balance;margin:0;}' +
+    '#app-root p{margin:0;}' +
+    '#app-root .muted{color:var(--ink-3);font-size:13px;}' +
+    '#app-root .fold-note{margin-top:4px;}' +
+    '.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}' +
+    '.brand{display:flex;align-items:center;gap:12px;}' +
+    '.brand-mark{width:34px;height:34px;border-radius:10px;flex:none;' +
+    'background:conic-gradient(from 220deg,var(--accent),var(--series-3),var(--series-1),var(--accent));' +
+    'box-shadow:var(--shadow);}' +
+    '.brand-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:18px;letter-spacing:-0.01em;}' +
+    '.brand-tag{color:var(--ink-3);font-size:12.5px;margin-top:1px;}' +
+    '.sync-pill{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2);' +
+    'border:1px solid var(--border);border-radius:999px;padding:6px 12px;background:var(--surface);}' +
+    '.sync-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--ink-3);flex:none;}' +
+    '.sync-pill[data-state="live"] .dot{background:var(--status-good);}' +
+    '.sync-pill[data-state="readonly"] .dot{background:var(--status-warning);}' +
+    '.sync-pill[data-state="offline"] .dot{background:var(--status-critical);}' +
+    '.hero{position:relative;display:grid;grid-template-columns:1fr;gap:22px;background:var(--surface);border:1px solid var(--border);' +
+    'border-radius:20px;padding:30px 28px;box-shadow:var(--shadow);overflow:hidden;}' +
+    '.confetti-layer{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden;}' +
+    '.confetti-piece{position:absolute;top:-14px;width:8px;height:14px;opacity:0.95;border-radius:2px;' +
+    'animation:confetti-fall 1.7s cubic-bezier(.15,.7,.4,1) forwards;}' +
+    '@keyframes confetti-fall{' +
+    '0%{transform:translate(0,0) rotate(0deg);opacity:1;}' +
+    '100%{transform:translate(var(--drift,0px),340px) rotate(var(--rot,220deg));opacity:0;}}' +
+    '.hero--empty{text-align:center;padding:48px 28px;gap:14px;}' +
+    '.hero--empty h1{font-size:clamp(26px,4vw,36px);max-width:34ch;margin:0 auto;}' +
+    '.hero--empty .hero-sub{max-width:52ch;margin:0 auto;color:var(--ink-2);font-size:15.5px;}' +
+    '@media(min-width:640px){.hero:not(.hero--empty){grid-template-columns:220px 1fr;align-items:center;}}' +
+    '.hero-meter{display:flex;align-items:flex-end;gap:3px;height:120px;}' +
+    '.meter-bar{flex:1;min-width:3px;border-radius:3px 3px 1px 1px;height:var(--h);align-self:flex-end;}' +
+    '.meter-bar[data-level="good"]{background:var(--status-good);}' +
+    '.meter-bar[data-level="warning"]{background:var(--status-warning);}' +
+    '.meter-bar[data-level="serious"]{background:var(--status-serious);}' +
+    '.meter-bar[data-level="critical"]{background:var(--status-critical);}' +
+    '.eyebrow{text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:700;color:var(--accent);}' +
+    '.hero-copy h1{font-size:clamp(28px,5vw,42px);margin-top:6px;}' +
+    '.hero-figure{display:flex;align-items:baseline;gap:8px;margin-top:8px;font-family:"JetBrains Mono",monospace;}' +
+    '.figure-num{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;}' +
+    '.figure-unit{font-size:14px;color:var(--ink-2);}' +
+    '.hero-sub{color:var(--ink-2);font-size:14.5px;margin-top:8px;}' +
+    '.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}' +
+    '@media(min-width:720px){.stat-row{grid-template-columns:repeat(4,1fr);}}' +
+    '.stat-tile{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;}' +
+    '.stat-label{font-size:12px;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.05em;font-weight:600;}' +
+    '.stat-value{font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums;' +
+    'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
+    '.stat-value--text{font-family:"Bricolage Grotesque",Manrope,sans-serif;font-size:19px;}' +
+    '.stat-sub{font-size:12.5px;color:var(--ink-2);margin-top:4px;}' +
+    '.panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px 26px;box-shadow:var(--shadow);}' +
+    '.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap;}' +
+    '.panel-head h2{font-size:19px;}' +
+    'form#log-form{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 16px;align-items:end;}' +
+    '.field{display:flex;flex-direction:column;gap:6px;min-width:0;}' +
+    '.field-narrow{grid-column:span 1;}' +
+    '.field-wide{grid-column:span 2;}' +
+    '.field-submit{grid-column:span 4;}' +
+    '@media(max-width:640px){form#log-form{grid-template-columns:1fr 1fr;}.field-wide,.field-submit{grid-column:span 2;}}' +
+    'form#log-form label{font-size:12.5px;font-weight:600;color:var(--ink-2);}' +
+    '.optional{font-weight:400;color:var(--ink-3);}' +
+    'form#log-form input{font:inherit;font-family:Manrope,sans-serif;padding:10px 12px;border-radius:10px;' +
+    'border:1px solid var(--border);background:var(--surface-2);color:var(--ink);width:100%;}' +
+    'form#log-form input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}' +
+    'form#log-form input[type="datetime-local"]{padding-right:6px;color-scheme:light dark;}' +
+    '#f-submit{background:var(--accent);color:var(--accent-ink);border:none;border-radius:10px;padding:11px 20px;' +
+    'font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:14.5px;cursor:pointer;width:100%;}' +
+    '#f-submit:hover{filter:brightness(1.06);}' +
+    '#f-submit:disabled{opacity:0.55;cursor:not-allowed;}' +
+    '.form-status{font-size:13px;color:var(--ink-2);margin-top:12px;min-height:16px;}' +
+    '.form-status[data-tone="error"]{color:var(--status-critical);}' +
+    '.form-status[data-tone="ok"]{color:var(--status-good);}' +
+    '.rank-list{display:flex;flex-direction:column;gap:10px;}' +
+    '.rank-row{display:grid;grid-template-columns:22px 10px 1fr 2fr auto;align-items:center;gap:10px;}' +
+    '.rank-num{font-family:"JetBrains Mono",monospace;color:var(--ink-3);font-size:13px;font-variant-numeric:tabular-nums;}' +
+    '.swatch{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block;}' +
+    '.s0{background:var(--series-0);}.s1{background:var(--series-1);}.s2{background:var(--series-2);}' +
+    '.s3{background:var(--series-3);}.s4{background:var(--series-4);}.s5{background:var(--series-5);}' +
+    '.s6{background:var(--series-6);}.s7{background:var(--series-7);}.sx{background:var(--series-x);}' +
+    '.rank-name{font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
+    '.rank-track{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden;}' +
+    '.rank-fill{display:block;height:100%;border-radius:999px;}' +
+    '.rank-fill.s0{background:var(--series-0);}.rank-fill.s1{background:var(--series-1);}.rank-fill.s2{background:var(--series-2);}' +
+    '.rank-fill.s3{background:var(--series-3);}.rank-fill.s4{background:var(--series-4);}.rank-fill.s5{background:var(--series-5);}' +
+    '.rank-fill.s6{background:var(--series-6);}.rank-fill.s7{background:var(--series-7);}.rank-fill.sx{background:var(--series-x);}' +
+    '.rank-value{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;grid-column:5;}' +
+    '.rank-sub{grid-column:3/6;color:var(--ink-3);font-size:12px;margin-top:-2px;}' +
+    '.table-scroll{overflow-x:auto;}' +
+    'table{width:100%;border-collapse:collapse;min-width:560px;}' +
+    'thead th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-3);' +
+    'font-weight:600;padding:0 10px 8px;border-bottom:1px solid var(--border);}' +
+    'tbody td{padding:10px;border-bottom:1px solid var(--border);font-size:13.5px;vertical-align:middle;}' +
+    'tbody tr:last-child td{border-bottom:none;}' +
+    '.col-when{color:var(--ink-2);white-space:nowrap;font-size:12.5px;}' +
+    '.col-name{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap;}' +
+    '.col-db{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap;}' +
+    '.col-note{color:var(--ink-2);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}' +
+    '.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;' +
+    'border:1px solid var(--border);white-space:nowrap;}' +
+    '.chip::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;}' +
+    '.chip[data-level="good"]::before{background:var(--status-good);}' +
+    '.chip[data-level="warning"]::before{background:var(--status-warning);}' +
+    '.chip[data-level="serious"]::before{background:var(--status-serious);}' +
+    '.chip[data-level="critical"]::before{background:var(--status-critical);}' +
+    '.del-btn{background:none;border:1px solid var(--border);color:var(--ink-3);border-radius:7px;width:26px;height:26px;' +
+    'cursor:pointer;font-size:15px;line-height:1;}' +
+    '.del-btn:hover{color:var(--status-critical);border-color:var(--status-critical);}' +
+    '.scale-strip{padding:4px 2px;}' +
+    '.scale-heading{font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-3);font-weight:700;margin-bottom:12px;}' +
+    '.scale-track{display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--border);}' +
+    '.scale-seg{padding:12px 14px;display:flex;flex-direction:column;gap:2px;color:#fff;}' +
+    '.scale-seg[data-level="good"]{background:var(--status-good);}' +
+    '.scale-seg[data-level="warning"]{background:var(--status-warning);color:#2a1c14;}' +
+    '.scale-seg[data-level="serious"]{background:var(--status-serious);color:#2a1c14;}' +
+    '.scale-seg[data-level="critical"]{background:var(--status-critical);}' +
+    '.scale-label{font-weight:700;font-size:13.5px;}' +
+    '.scale-range{font-family:"JetBrains Mono",monospace;font-size:11.5px;opacity:0.9;}' +
+    '.scale-caption{margin-top:10px;font-size:12.5px;color:var(--ink-3);line-height:1.6;}' +
+    '.page-footer{text-align:center;color:var(--ink-3);font-size:12.5px;padding-top:6px;}' +
+    '@media(prefers-reduced-motion:reduce){*{animation-duration:0.001ms!important;transition-duration:0.001ms!important;}}';
+
+  /* ---------------------------------------------------------------------
+   * Runtime (browser) wiring — no-op when App() is only used server-side
+   * to generate the initial file.
+   * ------------------------------------------------------------------- */
+
+  if (typeof document === 'undefined') {
+    if (typeof module !== 'undefined') {
+      module.exports = { pageContent: pageContent, fullDocument: fullDocument, computeStats: computeStats };
+    }
+    return;
+  }
+
+  var stateEl = document.getElementById('app-state');
+  var state = stateEl ? JSON.parse(stateEl.textContent) : { entries: [] };
+  var artifactApi = null;
+  var writable = true;
+
+  function setSyncState(kind, label) {
+    var pill = document.getElementById('sync-pill');
+    if (!pill) return;
+    pill.dataset.state = kind;
+    var l = pill.querySelector('.sync-label');
+    if (l) l.textContent = label;
+  }
+
+  function setFormStatus(msg, tone) {
+    var el = document.getElementById('form-status');
+    if (!el) return;
+    el.textContent = msg || '';
+    if (tone) el.dataset.tone = tone; else el.removeAttribute('data-tone');
+  }
+
+  function disableForm(disabled) {
+    var submit = document.getElementById('f-submit');
+    if (submit) submit.disabled = disabled;
+  }
+
+  async function publishState(nextState) {
+    var html = fullDocument(nextState);
+    if (!artifactApi) {
+      // No capability available in this view — update locally so the page
+      // still works, but nothing is shared or saved.
+      state = nextState;
+      renderInto(state);
+      setFormStatus('Saved to this view only — this board isn’t shared right now.', 'error');
+      return;
+    }
+    try {
+      await artifactApi.publish(html);
+      // On success the view reloads to the new version automatically.
+    } catch (err) {
+      var code = err && err.code;
+      if (code === 'conflict') {
+        // Another view published first; the page is already reloading.
+        return;
+      }
+      if (code === 'not_writer' || code === 'not_granted' || code === 'not_declared' || code === 'capability_disabled') {
+        writable = false;
+        setSyncState('readonly', 'Read-only board');
+        disableForm(true);
+        setFormStatus('This board is read-only in your view.', 'error');
+        return;
+      }
+      setFormStatus('Couldn’t save — try again in a moment.', 'error');
+    }
+  }
+
+  // A short confetti burst in the hero — fired at most once per browser
+  // session for any given all-time-peak reading, tracked via sessionStorage
+  // so a page refresh (or every other viewer opening the board) doesn't
+  // replay it forever, but a genuinely new record always gets one.
+  function fireConfetti() {
+    var layer = document.getElementById('confetti-layer');
+    if (!layer) return;
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 48; i++) {
+      var el = document.createElement('span');
+      el.className = 'confetti-piece';
+      el.style.left = (Math.random() * 100) + '%';
+      el.style.background = 'var(--series-' + (i % MAX_SERIES) + ')';
+      el.style.animationDelay = (Math.random() * 0.35) + 's';
+      el.style.setProperty('--rot', (Math.random() * 360 - 180) + 'deg');
+      el.style.setProperty('--drift', (Math.random() * 90 - 45) + 'px');
+      frag.appendChild(el);
+    }
+    layer.innerHTML = '';
+    layer.appendChild(frag);
+    setTimeout(function () { layer.innerHTML = ''; }, 2200);
+  }
+
+  function maybeCelebrateRecord(stats) {
+    if (!stats.allTimePeak) return;
+    var key = 'db-roast-celebrated-' + stats.allTimePeak.id;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+    } catch (e) { /* storage unavailable — just celebrate this once */ }
+    fireConfetti();
+  }
+
+  function renderInto(nextState) {
+    var root = document.getElementById('app-root');
+    if (!root) return;
+    var tmp = document.createElement('div');
+    tmp.innerHTML = pageContent(nextState);
+    // Re-run wiring against the freshly rendered markup.
+    root.replaceWith(tmp.querySelector('#app-root'));
+    wire();
+    maybeCelebrateRecord(computeStats(nextState));
+  }
+
+  function wire() {
+    var form = document.getElementById('log-form');
+    if (form) {
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (!writable) return;
+        var fd = new FormData(form);
+        var name = String(fd.get('name') || '').trim();
+        var dbRaw = fd.get('db');
+        var db = dbRaw === null ? NaN : parseFloat(dbRaw);
+        var note = String(fd.get('note') || '').trim();
+        var tsRaw = String(fd.get('ts') || '');
+        var ts = tsRaw ? new Date(tsRaw).toISOString() : new Date().toISOString();
+
+        if (!name) { setFormStatus('Add a name.', 'error'); return; }
+        if (!isFinite(db) || db < 0 || db > 140) { setFormStatus('Decibels should be a number between 0 and 140.', 'error'); return; }
+
+        var entry = { id: uid(), name: name, db: db, note: note, ts: ts };
+        var nextState = { entries: state.entries.concat([entry]) };
+        disableForm(true);
+        setFormStatus('Saving…');
+        publishState(nextState).then(function () {
+          disableForm(false);
+        });
+      });
+    }
+
+    var delButtons = document.querySelectorAll('.del-btn');
+    delButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!writable) return;
+        var id = btn.getAttribute('data-id');
+        var nextState = { entries: state.entries.filter(function (e) { return e.id !== id; }) };
+        publishState(nextState);
+      });
+    });
+  }
+
+  async function init() {
+    wire();
+    maybeCelebrateRecord(computeStats(state));
+    if (window.claude && typeof window.claude.use === 'function') {
+      try {
+        artifactApi = await window.claude.use('artifact');
+      } catch (e) { artifactApi = null; }
+    }
+    if (artifactApi) {
+      setSyncState('live', 'Live shared board');
+    } else {
+      setSyncState('offline', 'Not shared — changes stay local');
+    }
+  }
+
+  init();
+})();</script>
+</body>
+</html>
